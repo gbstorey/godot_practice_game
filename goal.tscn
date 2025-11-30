@@ -1,0 +1,50 @@
+[gd_scene load_steps=8 format=3 uid="uid://b7qu0nvytilhu"]
+
+[ext_resource type="Script" uid="uid://cew52molk5ka8" path="res://goal.gd" id="1_0qle8"]
+[ext_resource type="Texture2D" uid="uid://b1xvwc8jtvo5b" path="res://assets/sprites/food/Burger.png" id="2_p20yd"]
+[ext_resource type="Script" uid="uid://cdnm1aqwyenum" path="res://wander_timer.gd" id="3_p20yd"]
+[ext_resource type="AudioStream" uid="uid://cbqh6f7w54mkg" path="res://assets/sounds/goal.wav" id="4_la2f0"]
+[ext_resource type="Script" uid="uid://bi1i1up7ut826" path="res://goal_sound.gd" id="5_xis31"]
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_gcynx"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": ExtResource("2_p20yd")
+}],
+"loop": true,
+"name": &"default",
+"speed": 5.0
+}]
+
+[sub_resource type="CircleShape2D" id="CircleShape2D_la2f0"]
+radius = 25.019993
+
+[node name="Goal" type="Node2D"]
+
+[node name="Goal" type="Area2D" parent="." groups=["Goals"]]
+position = Vector2(-146, 122)
+script = ExtResource("1_0qle8")
+metadata/_edit_group_ = true
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="Goal"]
+position = Vector2(-1.5325012, -0.61499023)
+scale = Vector2(3.07607, 3.3975012)
+sprite_frames = SubResource("SpriteFrames_gcynx")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Goal" groups=["Goals"]]
+shape = SubResource("CircleShape2D_la2f0")
+
+[node name="WanderTimer" type="Timer" parent="Goal"]
+wait_time = 3.0
+autostart = true
+script = ExtResource("3_p20yd")
+
+[node name="GoalSound" type="AudioStreamPlayer2D" parent="Goal"]
+stream = ExtResource("4_la2f0")
+script = ExtResource("5_xis31")
+
+[connection signal="area_entered" from="Goal" to="Goal" method="_on_area_entered"]
+[connection signal="area_entered" from="Goal" to="Goal/WanderTimer" method="_on_goal_area_entered"]
+[connection signal="area_entered" from="Goal" to="Goal/GoalSound" method="_on_goal_area_entered"]
+[connection signal="timeout" from="Goal/WanderTimer" to="Goal" method="_on_timer_timeout"]
